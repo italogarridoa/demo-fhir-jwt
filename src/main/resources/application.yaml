@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/salud_db
-    username: salud_user
-    password: salud_pass
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${POSTGRES_DB}
+    username: "${POSTGRES_USER}"
+    password: "${POSTGRES_PASSWORD}"
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -23,5 +23,5 @@ logging:
     org.hibernate.orm.jdbc.bind: trace
 app:
   jwt:
-    secret: "ApJDa6546NCLOXmxkzoiw313498w59enx54asd87DAJS103Dnkkjasd6123"
-    expiration-minutes: 60
+    secret: ${APP_JWT_SECRET:dev-secret-change-me}
+    expiration-minutes: ${APP_JWT_EXPIRATION_MINUTES}

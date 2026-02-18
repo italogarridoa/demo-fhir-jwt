@@ -14,3 +14,9 @@ Thumbs.db
 
 # Environment / secrets
 application.yml
+
+.env
+application-local.yml
+application-dev.yml
+*.key
+*.pem
