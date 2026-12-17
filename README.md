@@ -51,6 +51,20 @@ docker compose up -d postgres
 
 En este modo, `.env` usa `DB_HOST=localhost`; la API queda disponible en `http://localhost:8080`. No ejecutes simultáneamente este modo y el servicio `api` de Compose, porque ambos intentarían usar el mismo puerto.
 
+## Pruebas automáticas
+
+El workflow de GitHub Actions en `.github/workflows/api-integration.yml` se ejecuta en cada `push`, Pull Request o ejecución manual. Levanta un PostgreSQL temporal y ejecuta `./mvnw test`; no requiere los Secrets ni Variables de despliegue del repositorio. La prueba de integración inicia sesión, crea y consulta paciente, profesional, cita y encuentro tanto por la API propia como por sus lecturas FHIR.
+
+Para correr las mismas pruebas localmente, configura `.env`, carga sus variables en la terminal y asegúrate de tener PostgreSQL iniciado:
+
+```bash
+set -a
+. ./.env
+set +a
+docker compose up -d postgres
+./mvnw test
+```
+
 ## Variables en GitHub Actions
 
 En el repositorio, configura valores no sensibles en **Settings → Secrets and variables → Actions → Variables** y credenciales en **Secrets**:

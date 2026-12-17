@@ -56,6 +56,7 @@ public class AppointmentController {
         entity.setPractitioner(practitioner);
         entity.setStartAt(request.startAt());
         entity.setEndAt(request.endAt());
+        entity.setStatus("booked");
 
         entity = appointmentRepository.save(entity);
         return mapper.toResponse(entity);
